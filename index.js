@@ -111,8 +111,7 @@ function getClassyFromInlineToken(inlineToken) {
   // should be classy
   //
   // also, don't do anything if the only token present is a classy token
-  if (tokens[numChildren - 1].type !== "classy"
-      || tokens.length === 1) {
+  if (numChildren < 2 || tokens[numChildren - 1].type !== "classy") {
     return null;
   }
 

@@ -10,6 +10,9 @@ describe("markdown-it-classy", function () {
     md = new MarkdownIt();
     md.use(classy);
   });
+  it("allows empty table header cells", function () {
+    md.render("| | A |\n|---|---|\n| 1 | 2 |").should.containEql("<th></th>");
+  });
   it("should work with paragraphs", function () {
     md.render("foo\n{bar}").should.containEql("<p class=\"bar\">foo</p>");
   });
